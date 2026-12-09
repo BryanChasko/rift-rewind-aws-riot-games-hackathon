@@ -1,5 +1,7 @@
 # Rift Rewind AWS Riot Games Hackathon
 
+Contributor rules and the command list: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ![AWS](https://img.shields.io/badge/AWS-Lambda%20%7C%20CDK%20%7C%20S3-orange)
 ![React](https://img.shields.io/badge/React-18+-blue)
 ![Vite](https://img.shields.io/badge/Vite-5+-purple)
@@ -16,12 +18,14 @@
 **Live Demo**: [https://awsaerospace.org/apitraining/](https://awsaerospace.org/apitraining/)
 
 ### 💰 Cost-Effective Architecture
+
 - **Demo Mode by Default**: No automatic Lambda calls on page load
 - **User-Initiated API Calls**: Only triggers AWS services when explicitly requested
 - **Educational Transparency**: Shows detailed API attempt tracking for learning
 - **Fallback Strategy**: Always provides meaningful data even when APIs are unavailable
 
 ### ✅ Live Infrastructure
+
 - **🚀 Frontend**: React 18 + Vite 5 + Cloudscape Design System with cost-effective demo mode and local test data
 - **⚡ Backend**: Dual AWS Lambda architecture - Main API + Summoner Lookup with Function URLs + Python 3.11
 - **🏗️ Infrastructure**: AWS CDK (TypeScript) - Dual Lambda + SSM + IAM with security best practices
@@ -33,6 +37,7 @@
 - **💡 Cost Optimization**: Demo mode reduces serverless costs by 90%+ through user-initiated calls
 
 ### 📁 Project Structure
+
 ```
 rift-rewind-aws-riot-games-hackathon/
 ├── rift-rewind-hackathon-aws/          # Frontend React Application
@@ -74,6 +79,7 @@ rift-rewind-aws-riot-games-hackathon/
 ### 🔧 Key Files Explained
 
 #### Frontend (`rift-rewind-hackathon-aws/`)
+
 - **`RiftRewindDashboard.tsx`**: Main React component with complete REST constraints implementation:
   - All 6 REST architectural constraints with interactive demos
   - Seamless data flow between constraint demonstrations
@@ -90,6 +96,7 @@ rift-rewind-aws-riot-games-hackathon/
 - **`rest-constraints.css`**: Custom styling for REST constraint demonstrations
 
 #### Backend (`riot-api-cdk/lambda/`)
+
 - **`riot-api-source/lambda_function.py`**: Main Lambda function with:
   - Challenger League data retrieval
   - Comprehensive error handling and X-Ray tracing
@@ -102,6 +109,7 @@ rift-rewind-aws-riot-games-hackathon/
   - X-Ray tracing and detailed error reporting
 
 #### Infrastructure (`riot-api-cdk/lib/`)
+
 - **`riot-api-cdk-stack.ts`**: AWS CDK stack including:
   - Dual Lambda functions with proper IAM roles
   - SSM Parameter Store for secure secrets
@@ -109,6 +117,7 @@ rift-rewind-aws-riot-games-hackathon/
   - X-Ray tracing and CloudWatch logging
 
 #### CI/CD Pipeline (`.github/workflows/`)
+
 - **`deploy.yml`**: GitHub Actions workflow with:
   - OIDC authentication for secure AWS access
   - Comprehensive security scanning (GitLeaks)
@@ -119,11 +128,13 @@ rift-rewind-aws-riot-games-hackathon/
 ## 🔑 Setup Instructions
 
 ### Prerequisites
+
 - AWS CLI configured with appropriate permissions
 - Node.js 18+ and Yarn package manager
 - Riot Games Developer Account
 
 ### 1. Clone and Install Dependencies
+
 ```bash
 git clone https://github.com/BryanChasko/rift-rewind-aws-riot-games-hackathon.git
 cd rift-rewind-aws-riot-games-hackathon
@@ -136,6 +147,7 @@ cd ../rift-rewind-hackathon-aws && yarn install
 ```
 
 ### 2. Deploy Infrastructure
+
 ```bash
 cd riot-api-cdk
 npx cdk bootstrap  # First time only
@@ -143,6 +155,7 @@ npx cdk deploy --profile your-aws-profile
 ```
 
 ### 3. Add Riot API Key
+
 ```bash
 aws ssm put-parameter \
   --name "/rift-rewind/riot-api-key" \
@@ -151,9 +164,11 @@ aws ssm put-parameter \
   --overwrite \
   --profile your-aws-profile
 ```
+
 **Get your key from**: https://developer.riotgames.com/
 
 ### 4. Build and Deploy Frontend
+
 ```bash
 cd rift-rewind-hackathon-aws
 yarn build
@@ -163,6 +178,7 @@ aws s3 sync dist/ s3://your-bucket/path/ --profile your-aws-profile
 ## 🚀 Quick Start Guide
 
 ### Option 1: View Live Demo
+
 Visit the deployed application: **[https://awsaerospace.org/apitraining/](https://awsaerospace.org/apitraining/)**
 
 ### Option 2: Deploy Your Own
@@ -195,6 +211,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ```
 
 ### 🎯 Testing the Application
+
 1. **Demo Mode**: Application loads with test data (no AWS costs)
 2. **Live Data**: Click "🚀 Fetch Live Data from Riot Games API" to trigger Lambda
 3. **API Transparency**: View detailed API attempt information in status alerts
@@ -203,6 +220,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ## 🏗️ System Architecture
 
 ### Dual Lambda Serverless Architecture
+
 ```
 ┌─────────────────────┐    ┌──────────────────────┐    ┌─────────────────────┐
 │   React + Vite      │    │  Main Lambda         │    │  Riot Games APIs    │
@@ -226,6 +244,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ```
 
 ### Data Flow & Cost Optimization
+
 ```
 1. User visits site → Frontend test data loads (No AWS costs)
 2. User clicks "Fetch Live Data" → Main Lambda invocation
@@ -238,6 +257,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ```
 
 ### Security & Best Practices
+
 - **🔒 Zero Hardcoded Secrets** - All sensitive data in SSM Parameter Store
 - **🛡️ Least Privilege IAM** - Lambda has minimal required permissions
 - **📊 Comprehensive Logging** - CloudWatch integration for monitoring
@@ -247,6 +267,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ## 🛠️ Technology Stack
 
 ### Frontend Architecture
+
 - **React 18** - Modern UI library with hooks and concurrent features
 - **Vite 5** - Lightning-fast build tool with HMR and optimized bundling
 - **TypeScript 5** - Full type safety with strict configuration
@@ -254,6 +275,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 - **Yarn** - Fast, reliable package management
 
 ### Backend & Infrastructure
+
 - **AWS Lambda** - Dual serverless functions with Function URLs (Python 3.11 runtime)
 - **AWS CDK** - Infrastructure as Code with TypeScript
 - **AWS SSM Parameter Store** - Encrypted secrets management
@@ -262,6 +284,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 - **AWS CloudWatch** - Comprehensive logging and monitoring
 
 ### Deployment & Distribution
+
 - **AWS S3** - Static website hosting with versioning
 - **AWS CloudFront** - Global CDN with edge caching
 - **GitHub Actions** - Automated CI/CD pipeline with OIDC authentication
@@ -269,11 +292,13 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 - **AWS CLI** - Deployment automation
 
 ### External Integrations
+
 - **Riot Games API** - Multiple endpoints (Featured Games, Data Dragon, Champion Mastery)
 - **League of Legends Data** - Real tournament and champion information
 - **RESTful Architecture** - Proper HTTP methods and status codes
 
 ### Development Tools
+
 - **ESLint + Prettier** - Code quality and formatting with auto-fix
 - **VS Code Configuration** - Recommended extensions and settings for React/TypeScript
 - **Git** - Version control with conventional commits
@@ -282,6 +307,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 - **Auto-formatting** - On-save formatting and import organization
 
 ### Performance Optimizations
+
 - **Code Splitting** - Lazy loading for optimal bundle sizes
 - **Tree Shaking** - Dead code elimination
 - **CDN Caching** - Static asset optimization
@@ -290,23 +316,27 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ## ✨ Key Features
 
 ### 💰 Cost-Effective Architecture
+
 - **Demo Mode by Default** - Minimizes AWS Lambda costs through user-initiated API calls
 - **Smart Fallback Strategy** - Always provides meaningful data regardless of API availability
 - **Transparent Cost Awareness** - Users understand when they're triggering billable services
 
 ### 🎮 League of Legends Integration
+
 - **Real Challenger Data** - Live rankings from North American Challenger League
 - **Summoner Lookup** - Riot ID to summoner data conversion with champion mastery
 - **Frontend Test Data** - Local fallback data for cost-effective demonstrations
 - **Multiple API Sources** - Challenger League, Account API, Summoner API, and Champion Mastery endpoints
 
 ### 🔒 Security & Best Practices
+
 - **Zero Hardcoded Secrets** - All API keys stored in encrypted AWS SSM Parameter Store
 - **Comprehensive Error Handling** - Graceful degradation with detailed logging
 - **Type Safety** - Full TypeScript implementation with proper type definitions
 - **AWS Security Standards** - IAM roles with least privilege access
 
 ### 📊 Educational Value
+
 - **Complete REST Architecture** - Interactive demonstrations of all 6 REST constraints:
   1. **Uniform Interface** - Consistent HTTP methods and JSON structure
   2. **Client-Server** - Architectural separation with tournament data
@@ -320,6 +350,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 - **Error Handling Patterns** - Demonstrates proper fallback and retry strategies
 
 ### 🛠️ Technical Excellence
+
 - **Modern React Stack** - React 18 + Vite 5 + TypeScript for optimal performance
 - **AWS Cloudscape Design** - Professional UI components with consistent styling
 - **Infrastructure as Code** - Complete AWS CDK implementation with TypeScript
@@ -330,6 +361,7 @@ aws s3 sync dist/ s3://your-bucket-name/path/ --profile your-aws-profile
 ## 🎓 Educational Outcomes
 
 ### REST API Fundamentals
+
 This project provides interactive demonstrations of all 6 REST architectural constraints:
 
 1. **Uniform Interface** - Tournament API with consistent HTTP methods and JSON structure
@@ -340,6 +372,7 @@ This project provides interactive demonstrations of all 6 REST architectural con
 6. **Code on Demand** - Dynamic UI configuration based on server metadata
 
 Each constraint includes:
+
 - Interactive demos with real Riot Games data
 - Educational explanations of core concepts
 - Visual examples with champion portraits and performance metrics
@@ -347,12 +380,14 @@ Each constraint includes:
 - Cost-effective user-initiated API calls
 
 ### AWS Serverless Patterns
+
 - **Cost Optimization** - User-initiated Lambda calls vs always-on servers
 - **Security Best Practices** - SSM Parameter Store for secrets management
 - **Error Handling** - Graceful degradation and fallback strategies
 - **Monitoring** - CloudWatch integration for observability
 
 ### Real-World API Integration
+
 - **Multiple Data Sources** - Primary, secondary, and fallback API strategies
 - **Rate Limiting** - Understanding API quotas and developer vs production keys
 - **Error Classification** - Distinguishing between temporary failures and deprecated endpoints
@@ -361,10 +396,13 @@ Each constraint includes:
 ## 🏆 Hackathon Participation
 
 ### Workshop Reference
+
 **AWS Workshop**: https://catalog.us-east-1.prod.workshops.aws/join?access-code=5c39-0e3d60-5e
 
 ### Submission Guidelines
+
 Create an AWS Builder Center article including:
+
 - **Live Website Link**: https://awsaerospace.org/apitraining/
 - **Unique Features**: Cost-effective demo mode with API transparency
 - **Key Learnings**: Serverless cost optimization and REST API education
@@ -374,6 +412,7 @@ Create an AWS Builder Center article including:
 **Tags**: #rift-rewind-challenge-1 #rift-rewind-challenge-2 #aws-serverless #cost-optimization
 
 ### Innovation Highlights
+
 - **Cost-Effective Demo Mode** - Revolutionary approach to minimize serverless costs
 - **Educational API Transparency** - Detailed tracking for learning purposes
 - **Multi-Source Fallback Strategy** - Ensures application reliability
@@ -382,12 +421,14 @@ Create an AWS Builder Center article including:
 ## 📈 Performance Metrics
 
 ### Cost Optimization Results
+
 - **90%+ Cost Reduction** - Demo mode eliminates unnecessary Lambda invocations
 - **Zero Cold Starts** - Until user explicitly requests live data
 - **Efficient Caching** - CloudFront CDN reduces origin requests
 - **Smart Fallbacks** - Reduces API dependency and associated costs
 
 ### Technical Performance
+
 - **Sub-2s Build Times** - Vite 5 optimization
 - **<200KB Bundle Size** - Efficient code splitting
 - **100% TypeScript Coverage** - Type safety throughout
@@ -396,6 +437,7 @@ Create an AWS Builder Center article including:
 ## 🤝 Contributing
 
 Contributions welcome! Please read our contributing guidelines and submit pull requests for:
+
 - Additional Riot API integrations
 - UI/UX improvements
 - Cost optimization enhancements
@@ -409,15 +451,17 @@ Contributions welcome! Please read our contributing guidelines and submit pull r
 **License**: MIT License - Open source contributions welcome
 
 **Third-Party Content**:
+
 - AWS and Amazon content: Copyright Amazon Web Services
 - Riot Games API data: Copyright Riot Games
 - League of Legends content: Copyright Riot Games
 
 **Acknowledgments**:
+
 - AWS Rift Rewind Hackathon organizers
 - Riot Games Developer Relations team
 - AWS Cloudscape Design System team
 
 ---
 
-*Built with ❤️ for the AWS community and League of Legends fans*# Last updated: Fri Oct 10 00:46:18 MDT 2025
+_Built with ❤️ for the AWS community and League of Legends fans_# Last updated: Fri Oct 10 00:46:18 MDT 2025

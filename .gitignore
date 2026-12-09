@@ -136,3 +136,4 @@ riot-api-cdk/test/
 
 # Temporary files
 /tmp/
+.scratch/
