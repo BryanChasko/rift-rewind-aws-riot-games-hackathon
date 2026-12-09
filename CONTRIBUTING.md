@@ -54,13 +54,13 @@ then push. the next person or agent starts from that report
 
 ## commands for this repo
 
-- ci check: `cat > /root/.aws/config <<EOF` (.woodpecker/cdk-deploy.yml:53)
-- ci check: `aws sts get-caller-identity` (.woodpecker/cdk-deploy.yml:58)
+- ci step, it may write files, read it before you run it locally: `cat > /root/.aws/config <<EOF` (.woodpecker/cdk-deploy.yml:53)
+- ci step, it may write files, read it before you run it locally: `aws sts get-caller-identity` (.woodpecker/cdk-deploy.yml:58)
 - ci deploy step, run it only when the task says deploy: `npx cdk deploy --require-approval never --outputs-file outputs.json` (.woodpecker/cdk-deploy.yml:60)
-- ci check: `cat > /root/.aws/config <<EOF` (.woodpecker/frontend-deploy.yml:53)
-- ci check: `aws sts get-caller-identity` (.woodpecker/frontend-deploy.yml:58)
+- ci step, it may write files, read it before you run it locally: `cat > /root/.aws/config <<EOF` (.woodpecker/frontend-deploy.yml:53)
+- ci step, it may write files, read it before you run it locally: `aws sts get-caller-identity` (.woodpecker/frontend-deploy.yml:58)
 - ci deploy step, run it only when the task says deploy: `aws cloudfront create-invalidation --distribution-id ECC3LP1BL2CZS --paths "/learning/api/*"` (.woodpecker/frontend-deploy.yml:60)
-- ci check: `gitleaks detect --verbose --source . --exit-code 1` (.woodpecker/security.yml:9)
+- ci step, it may write files, read it before you run it locally: `gitleaks detect --verbose --source . --exit-code 1` (.woodpecker/security.yml:9)
 - documented in the README, run it when the task needs it: `git clone https://github.com/BryanChasko/rift-rewind-aws-riot-games-hackathon.git` (README.md:139)
 - in `riot-api-cdk/`, setup or build, documented in the README: `npm install` (README.md:143)
 - setup or build, documented in the README: `yarn install` (README.md:146)
